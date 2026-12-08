@@ -18,7 +18,7 @@
 .k-card:has(.k-card__link:focus-visible) { box-shadow: var(--focus-ring); }
 .k-card:hover .k-card__link { color: var(--knas-navy-800); text-decoration: underline; text-decoration-color: var(--knas-orange-500); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
-.k-card__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--knas-gray-100); }
+.k-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--knas-gray-100); }
 .k-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 .k-card:hover .k-card__media img { transform: scale(1.04); }
 .k-card__media-placeholder { width: 100%; height: 100%; border-radius: 0; }

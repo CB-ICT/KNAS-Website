@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Clock, MapPin, Swords } from 'lucide-react';
+import { PHOTO_CREDIT_URL, photoCreditFor } from '../photoCredit';
 import './Card.css';
 
 /*
@@ -20,10 +21,16 @@ interface NewsCardProps {
 
 export function NewsCard({ href, title, date, dateTime, category, summary, image, headingLevel = 'h3' }: NewsCardProps) {
   const Heading = headingLevel;
+  const credit = photoCreditFor(image);
   return (
     <article className="k-card k-card--news">
       <div className="k-card__media">
         {image ? <img src={image} alt="" loading="lazy" /> : <span className="k-skeleton k-card__media-placeholder" />}
+        {credit && (
+          <small className="k-photo-credit">
+            <a href={PHOTO_CREDIT_URL} target="_blank" rel="noopener noreferrer">{credit}</a>
+          </small>
+        )}
       </div>
       <div className="k-card__body">
         <p className="k-card__meta">
@@ -153,9 +160,11 @@ interface FeatureCardProps {
 
 // Grote fotokaart voor de belangrijkste routes: beeld draagt de sfeer, tekst staat op een donkere gradient (≥ 7:1).
 export function FeatureCard({ href, image, title, text, eyebrow, className = '' }: FeatureCardProps) {
+  const credit = photoCreditFor(image);
   return (
     <a href={href} className={`k-feature ${className}`}>
       <img src={image} alt="" loading="lazy" />
+      {credit && <small className="k-photo-credit k-photo-credit--top">{credit}</small>}
       <span className="k-feature__body">
         {eyebrow && <span className="k-feature__eyebrow">{eyebrow}</span>}
         <span className="k-feature__title">{title}</span>

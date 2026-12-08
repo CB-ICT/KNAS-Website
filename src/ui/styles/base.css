@@ -52,6 +52,25 @@
   :is(.k-page, .k-ds) a:hover { color: var(--color-link-hover); }
 }
 
+/* --- Fotocredit: klein label rechtsonder op de foto ------------------- */
+.k-photo-credit {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 2;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.45);
+  color: var(--knas-white);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.6;
+}
+.k-photo-credit a { color: inherit; text-decoration: none; }
+.k-photo-credit a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.k-photo-credit--top { top: var(--space-2); bottom: auto; }
+
 /* --- Toegankelijkheid ------------------------------------------------- */
 .k-visually-hidden {
   position: absolute !important;

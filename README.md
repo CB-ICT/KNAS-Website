@@ -11,7 +11,7 @@ Vereist: Node.js 22.
 
 ## Belangrijke scripts
 
-- `npm run build` – haalt eerst nieuws (knas.nl) en de wedstrijdkalender (Nahouw) op en bouwt daarna naar `dist/`.
+- `npm run build` – haalt eerst nieuws (knas.nl) en de wedstrijdkalender (Nahouw) op en bouwt daarna naar `dist/`. De nieuwssync ververst de nieuwste 60 artikelen uit de KNAS-tracker, neemt wijzigingen over en verwijdert artikelen die niet meer in de tracker staan. Als de tracker tijdelijk niet bereikbaar is, blijft de bestaande cache behouden.
 - `npm run lint` – typecontrole (`tsc --noEmit`).
 - `npm run sync:news` / `npm run sync:calendar` – alleen de gegevens verversen.
 - `npm run build:single` – optionele build als één HTML-bestand in `dist-single/`.

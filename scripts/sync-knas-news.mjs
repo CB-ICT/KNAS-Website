@@ -12,6 +12,7 @@ const OUT_FILE = path.join(ROOT, 'src', 'generated', 'knas-news.json');
 const IMAGE_DIR = path.join(ROOT, 'public', 'images', 'news');
 const IMAGE_PUBLIC_PATH = 'images/news';
 const MAX_ITEMS = 60;
+const ARTICLE_REFRESH_CONCURRENCY = 5;
 const MAX_IMAGE_BYTES = 30 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 20000;
 const STRICT = process.argv.includes('--strict');
@@ -435,23 +436,67 @@ function parseTrackerEntries(html) {
   return [...entries.values()];
 }
 
+async function fetchTrackerEntries() {
+  const entries = [];
+  const seen = new Set();
+
+  for (let page = 0; entries.length < MAX_ITEMS; page += 1) {
+    const url = page === 0 ? TRACKER_URL : `${TRACKER_URL}?page=${page}`;
+    const { response, body } = await fetchWithTimeout(url, TRACKER_USER_AGENT);
+    if (!response.ok) throw new Error(`HTTP ${response.status} voor de KNAS-trackerpagina ${page + 1}`);
+
+    const pageEntries = parseTrackerEntries(body);
+    if (pageEntries.length === 0) break;
+
+    const previousCount = entries.length;
+    for (const entry of pageEntries) {
+      if (seen.has(entry.nodeId)) continue;
+      seen.add(entry.nodeId);
+      entries.push(entry);
+      if (entries.length === MAX_ITEMS) break;
+    }
+    if (entries.length === previousCount) break;
+  }
+
+  if (entries.length === 0) throw new Error('Geen recente KNAS-berichten gevonden in de tracker.');
+  return entries;
+}
+
 async function parseTrackerEntry(entry, imageLog) {
   const { response, body: html } = await fetchWithTimeout(`${BASE_URL}/node/${entry.nodeId}`, TRACKER_USER_AGENT);
+  if (response.status === 404) return null;
   if (!response.ok) throw new Error(`HTTP ${response.status} voor KNAS-bericht ${entry.nodeId}`);
   const article = html.match(new RegExp(`<article\\b(?=[^>]*\\bid="node-${entry.nodeId}")[^>]*>[\\s\\S]*?<\\/article>`, 'i'))?.[0];
-  if (!article) return null;
+  if (!article) throw new Error(`Artikelmarkup ontbreekt voor KNAS-bericht ${entry.nodeId}`);
 
   const titleFromPage = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
   const title = decodeEntities(titleFromPage ?? entry.title).replace(/\s*\|\s*KNAS\s*$/i, '').trim();
   const author = decodeEntities(html.match(/views-field-name[\s\S]*?<span class="username">([^<]+)<\/span>/i)?.[1] ?? '').trim();
+  const articleContent = article
+    .split(/<div id="book-navigation-/i)[0]
+    .split(/<footer\b(?=[^>]*\bclass\s*=\s*["'][^"']*\blink-wrapper\b)[^>]*>/i)[0];
 
   return parseArticle({
     title,
     nodeId: entry.nodeId,
     pubDate: trackerDate(html),
     author,
-    descriptionHtml: article.split(/<div id="book-navigation-/i)[0],
+    descriptionHtml: articleContent,
   }, imageLog);
+}
+
+async function mapWithConcurrency(items, concurrency, mapper) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex;
+      nextIndex += 1;
+      results[index] = await mapper(items[index], index);
+    }
+  }));
+  return results;
 }
 
 async function readExisting() {
@@ -495,38 +540,45 @@ async function main() {
   let trackerEntries = [];
   let trackerAvailable = false;
   try {
-    const { response, body } = await fetchWithTimeout(TRACKER_URL, TRACKER_USER_AGENT);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    trackerEntries = parseTrackerEntries(body);
+    trackerEntries = await fetchTrackerEntries();
     trackerAvailable = true;
   } catch (error) {
-    console.warn(`[knas-nieuws] Recente KNAS-berichten niet bereikbaar (${error.message}).`);
+    console.warn(`[knas-nieuws] KNAS-tracker niet volledig bereikbaar (${error.message}).`);
   }
-  console.log(`[knas-nieuws] Tracker: ${trackerAvailable ? `${trackerEntries.length} recente berichten gevonden` : 'niet beschikbaar'}.`);
+  console.log(`[knas-nieuws] Tracker: ${trackerAvailable ? `${trackerEntries.length} actuele berichten gevonden` : 'niet beschikbaar'}.`);
 
-  const knownIds = new Set([...existing.items, ...fresh].map((item) => item.id));
-  let trackerCount = 0;
-  for (const entry of trackerEntries) {
-    const id = `news-${entry.nodeId}`;
-    if (knownIds.has(id)) continue;
-    try {
-      const item = await parseTrackerEntry(entry, imageLog);
-      if (item) {
-        fresh.push(item);
-        knownIds.add(item.id);
-        trackerCount += 1;
+  const existingById = new Map(existing.items.map((item) => [item.id, item]));
+  const feedById = new Map(fresh.map((item) => [item.id, item]));
+  let items;
+  let newIds;
+  let removedCount = 0;
+
+  if (trackerAvailable) {
+    const trackedIds = new Set(trackerEntries.map((entry) => `news-${entry.nodeId}`));
+    const refreshed = await mapWithConcurrency(trackerEntries, ARTICLE_REFRESH_CONCURRENCY, async (entry) => {
+      const id = `news-${entry.nodeId}`;
+      try {
+        return await parseTrackerEntry(entry, imageLog);
+      } catch (error) {
+        console.warn(`[knas-nieuws] Bericht ${entry.nodeId} niet bijgewerkt (${error.message}); bestaande versie blijft staan indien beschikbaar.`);
+        return feedById.get(id) ?? existingById.get(id) ?? null;
       }
-    } catch (error) {
-      console.warn(`[knas-nieuws] Recent bericht ${entry.nodeId} overgeslagen: ${error.message}`);
+    });
+
+    items = refreshed.filter(Boolean);
+    newIds = items.filter((item) => !existingById.has(item.id)).map((item) => item.title);
+    removedCount = existing.items.filter((item) => !trackedIds.has(item.id)).length;
+  } else {
+    const byId = new Map(existingById);
+    for (const item of fresh) {
+      if (byId.has(item.id)) byId.set(item.id, item);
+      else if (existing.items.length === 0) byId.set(item.id, item);
     }
+    newIds = [...byId.values()].filter((item) => !existingById.has(item.id)).map((item) => item.title);
+    items = [...byId.values()];
   }
-  console.log(`[knas-nieuws] Tracker: ${trackerCount} berichten extra geïmporteerd.`);
 
-  const byId = new Map(existing.items.map((item) => [item.id, item]));
-  const newIds = fresh.filter((item) => !byId.has(item.id)).map((item) => item.title);
-  for (const item of fresh) byId.set(item.id, item);
-
-  const items = [...byId.values()]
+  items = items
     .sort((a, b) => b.dateISO.localeCompare(a.dateISO))
     .slice(0, MAX_ITEMS);
 
@@ -537,7 +589,7 @@ async function main() {
   });
 
   imageLog.forEach((line) => console.warn(line));
-  console.log(`[knas-nieuws] ${itemsXml.length} RSS-items verwerkt, ${trackerCount} extra recente berichten opgehaald, ${newIds.length} nieuw, ${items.length} totaal opgeslagen.`);
+  console.log(`[knas-nieuws] ${itemsXml.length} RSS-items verwerkt, ${trackerAvailable ? `${items.length} trackerartikelen bijgewerkt` : 'bestaande cache aangevuld met RSS'}, ${newIds.length} nieuw, ${removedCount} verwijderd, ${items.length} totaal opgeslagen.`);
   newIds.forEach((title) => console.log(`  + ${title}`));
 }
 
