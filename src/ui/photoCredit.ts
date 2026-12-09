@@ -1,6 +1,5 @@
-// Website photos (public/images) are by Emmie; news photos and brand assets are not.
-export const PHOTO_CREDIT = 'Foto: @emmie';
-export const PHOTO_CREDIT_URL = 'https://www.instagram.com/emmie/';
+﻿// Website photos (public/images) are by Emmie; news photos and brand assets are not.
+export const PHOTO_CREDIT = 'Foto: Emmie';
 
 export function photoCreditFor(src?: string): string | null {
   if (!src) return null;

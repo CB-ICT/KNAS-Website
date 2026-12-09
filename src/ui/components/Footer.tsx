@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Facebook, Instagram, Youtube } from 'lucide-react';
 import { contactInfo, footerLegal, mainNav, socialLinks } from '../navigation';
 import './Footer.css';
@@ -6,7 +6,6 @@ import './Footer.css';
 const socialIcons = { facebook: Facebook, instagram: Instagram, youtube: Youtube };
 
 // Footer herhaalt de hoofdstructuur (niveau 1 + 2 belangrijkste links) als vangnet voor wie onderaan zoekt.
-import { PHOTO_CREDIT_URL } from '../photoCredit';
 
 export default function Footer({ onNavigate }: { onNavigate?: (href: string) => void }) {
   const year = new Date().getFullYear();
@@ -73,8 +72,7 @@ export default function Footer({ onNavigate }: { onNavigate?: (href: string) => 
 
         <div className="k-footer__bottom">
           <p>
-            © {year} Koninklijke Nederlandse Algemene Schermbond · Foto's:{' '}
-            <a href={PHOTO_CREDIT_URL} target="_blank" rel="noopener noreferrer">@emmie</a>, tenzij anders vermeld
+            © {year} Koninklijke Nederlandse Algemene Schermbond ·             Foto's: Emmie, tenzij anders vermeld
           </p>
           <ul>
             {footerLegal.map((link) => (

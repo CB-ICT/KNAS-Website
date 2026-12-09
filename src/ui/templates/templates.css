@@ -1,4 +1,4 @@
-/* Layouts voor paginatemplates. Mobiel eerst: alles één kolom, vanaf 1024px zijkolommen. */
+﻿/* Layouts voor paginatemplates. Mobiel eerst: alles één kolom, vanaf 1024px zijkolommen. */
 
 .k-page { display: flex; flex-direction: column; min-height: 100vh; }
 .k-page__main { flex: 1; }
@@ -62,7 +62,7 @@
 .k-page-header__media { position: absolute; inset: 0; z-index: -1; margin: 0; }
 /* Header photos are always website photos, so the credit can live in CSS. */
 .k-page-header__media::before, .k-hero__media::before {
-  content: "Foto: @emmie"; position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2;
+  content: "Foto: Emmie"; position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2;
   padding: 2px 10px; border-radius: var(--radius-pill); background: rgb(0 0 0 / 0.45); color: var(--knas-white);
   font-family: var(--font-sans); font-size: var(--text-xs); font-weight: var(--weight-semibold); line-height: 1.6; pointer-events: none;
 }

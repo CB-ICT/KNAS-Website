@@ -4,7 +4,7 @@ import { motion, MotionConfig } from 'motion/react';
 import { CalendarDays, Clock, Download, User, X } from 'lucide-react';
 import { NewsItem } from '../../types';
 import { formatNewsDate, readingMinutes } from '../../news';
-import { PHOTO_CREDIT_URL, photoCreditFor } from '../../ui/photoCredit';
+import { photoCreditFor } from '../../ui/photoCredit';
 
 interface ArticleReaderProps {
   item: NewsItem;
@@ -96,9 +96,7 @@ export default function ArticleReader({ item, onClose, returnFocusHref }: Articl
             <div className="relative">
               <img src={item.image} alt="" className="max-h-[420px] w-full object-cover" />
               {photoCreditFor(item.image) && (
-                <small className="k-photo-credit">
-                  <a href={PHOTO_CREDIT_URL} target="_blank" rel="noopener noreferrer">{photoCreditFor(item.image)}</a>
-                </small>
+                <small className="k-photo-credit">{photoCreditFor(item.image)}</small>
               )}
             </div>
           ) : (

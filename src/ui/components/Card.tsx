@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Clock, MapPin, Swords } from 'lucide-react';
-import { PHOTO_CREDIT_URL, photoCreditFor } from '../photoCredit';
+import { photoCreditFor } from '../photoCredit';
 import './Card.css';
 
 /*
@@ -27,9 +27,7 @@ export function NewsCard({ href, title, date, dateTime, category, summary, image
       <div className="k-card__media">
         {image ? <img src={image} alt="" loading="lazy" /> : <span className="k-skeleton k-card__media-placeholder" />}
         {credit && (
-          <small className="k-photo-credit">
-            <a href={PHOTO_CREDIT_URL} target="_blank" rel="noopener noreferrer">{credit}</a>
-          </small>
+          <small className="k-photo-credit">{credit}</small>
         )}
       </div>
       <div className="k-card__body">
