@@ -1,27 +1,7 @@
 {
   "source": "https://www.nahouw.net/tournaments",
-  "syncedAt": "2026-12-13T22:56:25.082Z",
+  "syncedAt": "2026-12-14T07:50:34.908Z",
   "items": [
-    {
-      "title": "Waal Rijn Mini (Arnhem)",
-      "date": "2026-12-13",
-      "closingDate": "2026-12-06",
-      "city": "Arnhem",
-      "weapon": "Fl",
-      "type": "Rec.Int.",
-      "typeLabel": "Recreational (International)",
-      "url": "https://www.nahouw.net/tournament/trn/f456770e/waal-rijn-mini-arnhem.html"
-    },
-    {
-      "title": "Ferrum Vetus - 5 2026",
-      "date": "2026-12-13",
-      "closingDate": "2026-12-10",
-      "city": "Best",
-      "weapon": "SaFlEp",
-      "type": "Int.",
-      "typeLabel": "International",
-      "url": "https://www.nahouw.net/tournament/trn/f4e9bacc/ferrum-vetus-5-2026.html"
-    },
     {
       "title": "SISTA",
       "date": "2027-01-23",
