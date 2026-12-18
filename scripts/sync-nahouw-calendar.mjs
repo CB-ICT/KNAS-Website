@@ -100,6 +100,14 @@ async function main() {
     return;
   }
 
+  const today = new Date().toISOString().slice(0, 10);
+  const existingUpcoming = existing.items.filter((item) => item.date >= today);
+  const refreshedUpcoming = items.filter((item) => item.date >= today);
+  if (existingUpcoming.length >= 8 && refreshedUpcoming.length < existingUpcoming.length * 0.75) {
+    console.warn(`[nahouw] Slechts ${refreshedUpcoming.length} toekomstige wedstrijden ontvangen tegenover ${existingUpcoming.length} in de bestaande kalender; mogelijk onvolledige respons, bestaande kalender blijft staan.`);
+    return;
+  }
+
   await fs.mkdir(path.dirname(OUT_FILE), { recursive: true });
   await fs.writeFile(
     OUT_FILE,
