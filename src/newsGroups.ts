@@ -38,6 +38,7 @@ const categoryToGroup: Record<string, string> = {
   scheidsrechter: 'opleidingen',
   hulde: 'hulde',
   'in memoriam': 'hulde',
+  'hulde en in memoriam': 'hulde',
   media: 'media',
   pers: 'media',
 };
@@ -54,12 +55,16 @@ export function newsGroupOf(category: string): string {
 /** Vervangt de generieke broncategorie voor berichten waarvoor KNAS geen onderwerp aanlevert. */
 export function newsCategoryForItem(item: Pick<NewsItem, 'category' | 'title' | 'tags'>): string {
   const category = item.category?.trim();
-  if (category && category.toLowerCase() !== 'nieuws') return category;
+  const categoryKey = category?.toLowerCase();
+  if (categoryKey === 'hulde' || categoryKey === 'in memoriam' || categoryKey === 'hulde en in memoriam') {
+    return 'Hulde en in memoriam';
+  }
+  if (category && categoryKey !== 'nieuws') return category;
 
   const title = [item.title, ...(item.tags ?? [])].join(' ').toLowerCase();
   if (/\b(?:nk|njk|nke|nkv)\b|nederlandse (?:jeugd )?kampioenschappen/.test(title)) return 'Wedstrijden';
   if (/world fencing day|\bmedia\b|\bpers\b/.test(title)) return 'Media';
-  if (/in memoriam|lid van verdienste|onderscheid(?:en|ing)?|overleden/.test(title)) return 'Hulde';
+  if (/in memoriam|lid van verdienste|onderscheid(?:en|ing)?|overleden/.test(title)) return 'Hulde en in memoriam';
   if (/opleiding|trainer.?coach|scheidsrechter|licentie|schermleraren/.test(title)) return 'Opleidingen en cursussen';
   if (/\b(?:wk|ek|fie|efc|iwas)\b|wereldkampioenschap|europese kampioenschappen/.test(title)) return 'Topsport';
   if (/\bjeugd\b|jeugdkampioenschap/.test(title)) return 'Jeugd';
