@@ -1,3 +1,5 @@
+import type { NewsItem } from './types';
+
 // Groepeert de onderwerpen en doelgroepen van knas.nl tot zeven nieuwscategorieën.
 export interface NewsGroup {
   slug: string;
@@ -22,6 +24,8 @@ const categoryToGroup: Record<string, string> = {
   atleten: 'topsport',
   'nationale training': 'topsport',
   wedstrijden: 'wedstrijden',
+  opleiding: 'opleidingen',
+  opleidingen: 'opleidingen',
   ranglijsten: 'wedstrijden',
   nahouw: 'wedstrijden',
   wedstrijdorganisatie: 'wedstrijden',
@@ -45,6 +49,22 @@ export function newsGroupOf(category: string): string {
   if (/^(ek|wk)\b/.test(key)) return 'topsport';
   if (/^(nk|njk)\b/.test(key)) return 'wedstrijden';
   return 'bond';
+}
+
+/** Vervangt de generieke broncategorie voor berichten waarvoor KNAS geen onderwerp aanlevert. */
+export function newsCategoryForItem(item: Pick<NewsItem, 'category' | 'title' | 'tags'>): string {
+  const category = item.category?.trim();
+  if (category && category.toLowerCase() !== 'nieuws') return category;
+
+  const title = [item.title, ...(item.tags ?? [])].join(' ').toLowerCase();
+  if (/\b(?:nk|njk|nke|nkv)\b|nederlandse (?:jeugd )?kampioenschappen/.test(title)) return 'Wedstrijden';
+  if (/world fencing day|\bmedia\b|\bpers\b/.test(title)) return 'Media';
+  if (/in memoriam|lid van verdienste|onderscheid(?:en|ing)?|overleden/.test(title)) return 'Hulde';
+  if (/opleiding|trainer.?coach|scheidsrechter|licentie|schermleraren/.test(title)) return 'Opleidingen en cursussen';
+  if (/\b(?:wk|ek|fie|efc|iwas)\b|wereldkampioenschap|europese kampioenschappen/.test(title)) return 'Topsport';
+  if (/\bjeugd\b|jeugdkampioenschap/.test(title)) return 'Jeugd';
+  if (/\bveteranen\b/.test(title)) return 'Veteranen';
+  return 'Bond';
 }
 
 // Bredere filters voor de footer, plus oude adressen die nog moeten werken.

@@ -1,5 +1,6 @@
 import { newsData } from './data';
 import { NewsItem } from './types';
+import { newsCategoryForItem } from './newsGroups';
 import syncedFeed from './generated/knas-news.json';
 
 type SyncedItem = Omit<NewsItem, 'date'> & { dateISO: string };
@@ -36,6 +37,7 @@ const feed = syncedFeed as SyncedFeed;
 
 const synced: NewsItem[] = feed.items.map((item) => ({
   ...item,
+  category: newsCategoryForItem(item),
   date: formatNewsDate({ date: '', dateISO: item.dateISO }, 'short'),
   fromKnas: true,
 }));
@@ -44,7 +46,11 @@ const syncedIds = new Set(synced.map((item) => item.id));
 
 const editorial: NewsItem[] = newsData
   .filter((item) => !syncedIds.has(item.id))
-  .map((item) => ({ ...item, dateISO: item.dateISO ?? parseDisplayDate(item.date) }));
+  .map((item) => ({
+    ...item,
+    category: newsCategoryForItem(item),
+    dateISO: item.dateISO ?? parseDisplayDate(item.date),
+  }));
 
 /** Alle berichten, nieuwste eerst: automatisch van knas.nl aangevuld met redactionele berichten. */
 export const allNews: NewsItem[] = [...synced, ...editorial].sort((a, b) =>
