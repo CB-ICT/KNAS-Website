@@ -421,12 +421,12 @@ const typeLabelFromCode = (code: string): string => {
 
 const syncedCalendar = calendarFeed as { syncedAt?: string; items: RawNahouwTournament[] };
 
-// Nahouw kan tijdelijk een onvolledige lijst teruggeven; deze actuele NK's blijven dan zichtbaar.
+// Fallbacks keep key championships visible if Nahouw omits them; scraped rows retain newer details.
 const nationalChampionshipFallback: RawNahouwTournament[] = [
-  { title: 'NK Veteranen 2027', date: '2027-02-13', city: 'Alkmaar', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/ce640d1e/nk-veteranen-2027.html' },
-  { title: 'NK Senioren 2027', date: '2027-04-24', city: 'Almere', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/910768ec/nk-senioren-2027.html' },
-  { title: 'NJK 2027', date: '2027-06-05', city: 'Roermond', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/f4636e3/njk-2027.html' },
-  { title: 'NK Equipe 2027', date: '2027-06-12', city: 'Leeuwarden', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/2b232d0a/nk-equipe-2027.html' },
+  { title: 'NK Veteranen 2027', date: '2027-02-13', closingDate: '2027-02-05', city: 'Alkmaar', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/ce640d1e/nk-veteranen-2027.html' },
+  { title: 'NK Senioren 2027', date: '2027-04-24', closingDate: '2027-04-16', city: 'Almere', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/910768ec/nk-senioren-2027.html' },
+  { title: 'NK Jeugd 2027', date: '2027-06-05', closingDate: '2027-05-28', city: 'Roermond', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/f4636e3/njk-2027.html' },
+  { title: 'NK Equipe 2027', date: '2027-06-12', closingDate: '2027-06-04', city: 'Leeuwarden', weapon: 'SaFlEp', type: 'Nat.', url: 'https://www.nahouw.net/tournament/trn/2b232d0a/nk-equipe-2027.html' },
 ];
 
 /** Moment waarop de kalender voor het laatst van Nahouw is opgehaald; leeg = oude vaste lijst. */
@@ -442,7 +442,7 @@ twelveMonthsAhead.setFullYear(twelveMonthsAhead.getFullYear() + 1);
 twelveMonthsAhead.setHours(23, 59, 59, 999);
 
 const calendarSource = syncedCalendar.items.length
-  ? [...new Map([...syncedCalendar.items, ...nationalChampionshipFallback].map((item) => [`${item.title}|${item.date}`, item])).values()]
+  ? [...new Map([...nationalChampionshipFallback, ...syncedCalendar.items].map((item) => [`${item.title}|${item.date}`, item])).values()]
   : nahouwNl12MonthsRaw;
 
 const upcomingWithin12MonthsRaw = calendarSource.filter((item) => {
