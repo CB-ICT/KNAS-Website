@@ -1,7 +1,22 @@
 {
   "source": "https://www.knas.nl/taxonomy/term/16/feed",
-  "syncedAt": "2026-12-19T11:59:00.312Z",
+  "syncedAt": "2026-12-19T16:59:58.180Z",
   "items": [
+    {
+      "id": "news-4036",
+      "nodeId": 4036,
+      "title": "Uitslagen FIE en EFC en IWAS - 18/12/2026 - 20/12/2026",
+      "dateISO": "2026-12-19T12:00:00.000Z",
+      "category": "Nieuws",
+      "tags": [],
+      "author": "Anton Oskamp",
+      "summary": "Resultaten van Nederlandse schermers op 7 wedstrijden.",
+      "contentHtml": "<h4>ECC - Heren Floret - Zagreb Croatia - 20/12/2026 (121 deelnemers)</h4><ul><li>55 - Hagun Chae - SchermCentrum Amsterdam</li></ul><h4>WB Jun - Dames Degen - Budapest Hungary - 19/12/2026 (251 deelnemers)</h4><ul><li>189 - Veronique Kocken - ASV Scaramouche - Arnhem</li></ul><h4>U23 - Dames Sabel - Grunwald Germany - 20/12/2026 (0 deelnemers)</h4><ul><li>Uitslag onbekend - Aimee Haas - SV Pallos - Utrecht</li></ul><h4>U23 - Heren Sabel - Grunwald Germany - 20/12/2026 (107 deelnemers)</h4><ul><li>23 - Jasper Hendriks - Surtout - Apeldoorn</li><li>26 - Jifeng Lin - SchermCentrum Amsterdam</li><li>79 - Enno Chiang - Surtout - Apeldoorn</li><li>89 - Cas van Wijk - SchermCentrum Amsterdam</li><li>91 - Samuel Kruit - SV La Prime - Wageningen</li><li>107 - Niels Wiersma - SV Vivas - Baarn</li></ul><h4>U23 Eq - Heren Sabel - Grunwald Germany - 20/12/2026 (0 deelnemers)</h4><ul><li>Uitslag onbekend - Jasper Hendriks - Surtout - Apeldoorn</li><li>Uitslag onbekend - Enno Chiang - Surtout - Apeldoorn</li><li>Uitslag onbekend - Cas van Wijk - SchermCentrum Amsterdam</li><li>Uitslag onbekend - Niels Wiersma - SV Vivas - Baarn</li><li>Uitslag onbekend - Samuel Kruit - SV La Prime - Wageningen</li><li>Uitslag onbekend - Jifeng Lin - SchermCentrum Amsterdam</li></ul><h4>U23 - Dames Degen - Thessaloniki Greece - 20/12/2026 (0 deelnemers)</h4><ul><li>Uitslag onbekend - Lilla Gyovai - SV Zaal Treffers - Den Haag</li></ul><h4>U23 - Heren Degen - Thessaloniki Greece - 20/12/2026 (0 deelnemers)</h4><ul><li>Uitslag onbekend - Zeb Visser - ASV Scaramouche - Arnhem</li></ul>",
+      "image": "images/fencing/fencing-07.jpg",
+      "hasOwnImage": false,
+      "attachments": [],
+      "sourceUrl": "https://www.knas.nl/node/4036"
+    },
     {
       "id": "news-4035",
       "nodeId": 4035,
@@ -891,21 +906,6 @@
       "hasOwnImage": false,
       "attachments": [],
       "sourceUrl": "https://www.knas.nl/node/3975"
-    },
-    {
-      "id": "news-3974",
-      "nodeId": 3974,
-      "title": "In memoriam: Paul Fokkema",
-      "dateISO": "2026-04-23T12:00:00.000Z",
-      "category": "Nieuws",
-      "tags": [],
-      "author": "Teun Plantinga",
-      "summary": "Met groot verdriet hebben wij kennisgenomen van het overlijden van Paul Fokkema, een man die de Nederlandse schermwereld op bijzondere wijze heeft gediend. Paul begon zijn schermloopbaan in Ter Apel…",
-      "contentHtml": "<p>Met groot verdriet hebben wij kennisgenomen van het overlijden van Paul Fokkema, een man die de Nederlandse schermwereld op bijzondere wijze heeft gediend.<br> Paul begon zijn schermloopbaan in Ter Apel, waar hij aan de wieg stond van Schermvereniging Ter Apel (SVTA). Dat hij zelf de basis legde voor het schermen in zijn woonplaats, zegt veel over zijn gedrevenheid en liefde voor deze sport. Vanuit diezelfde vereniging groeide het Wapen van Vlagtwedde uit tot een bekend internationaal toernooi — ook dat was mede aan Paul te danken.<br> Zijn talent en vakmanschap als scheidsrechter bleven niet onopgemerkt. Reeds op zijn veertigste werd Paul door de FIE gepromoveerd tot A-scheidsrechter — een erkenning die slechts weinigen ten deel valt. Hij zou uitgroeien tot mogelijk de meest succesvolle scheidsrechter die de KNAS ooit heeft voortgebracht. De kroon op zijn internationale carrière was zijn aanstelling bij meerdere WK-finales en de finale degen individueel en equipe op de Olympische Spelen van Seoul in 1988 — het allerhoogste podium in onze sport.<br> Naast zijn rol als scheidsrechter droeg Paul van 1983 tot 1991 bij aan het bestuur van de KNAS. Acht jaar lang reisde hij trouw naar Den Haag voor iedere vergadering — zonder één uitzondering. Die toewijding tekende hem: Paul deed de dingen niet half.<br> Diezelfde warmte en betrokkenheid toonde hij ook buiten de piste. Paul was mijn eerste schermleraar — de man die mij de sport leerde kennen en liefhebben. Hij maakte zijn auto altijd vol met schermers op weg naar wedstrijden. Hij geloofde in mensen, soms nog voordat zij dat zelf deden. Ik schrijf dit mede als iemand die wereldkampioen is geworden — en die weet hoeveel mensen zoals Paul daaraan hebben bijgedragen. Zijn naam verdient een ereplaats in onze sport.</p><p>Wij verliezen in hem een vakman, een pionier en een mens van grote klasse. Wij wensen zijn naasten veel sterkte toe in deze moeilijke tijd.</p><p>Claudia Bokel, namens het bestuur van de KNAS</p>",
-      "image": "images/news/3974-whatsapp-image-2026-04-15-at-22-27-11.jpg",
-      "hasOwnImage": true,
-      "attachments": [],
-      "sourceUrl": "https://www.knas.nl/node/3974"
     }
   ]
 }
