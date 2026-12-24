@@ -1,7 +1,22 @@
 {
   "source": "https://www.knas.nl/taxonomy/term/16/feed",
-  "syncedAt": "2026-12-24T13:47:32.407Z",
+  "syncedAt": "2026-12-24T19:34:32.710Z",
   "items": [
+    {
+      "id": "news-4037",
+      "nodeId": 4037,
+      "title": "Declaraties over 2026 voor 8 januari 2027 indienen!",
+      "dateISO": "2026-12-24T12:00:00.000Z",
+      "category": "Nieuws",
+      "tags": [],
+      "author": "Ashley Ophorst",
+      "summary": "Om het boekjaar 2026 netjes en op tijd af te kunnen sluiten roepen we iedereen, die in 2026 voor de KNAS taken verricht heeft die voor een vergoeding in aanmerking komen, om hun declaraties en…",
+      "contentHtml": "<p>Om het boekjaar 2026 netjes en op tijd af te kunnen sluiten roepen we iedereen, die in 2026 voor de KNAS taken verricht heeft die voor een vergoeding in aanmerking komen, om hun declaraties en rekeningen voor 8 januari 2027 in te dienen.</p><p>Declaratieformulieren vind u <a href=\"https://www.knas.nl/formulieren\" target=\"_blank\" rel=\"noopener noreferrer\">hier</a></p><p>Bedankt, namens de penningmeester</p>",
+      "image": "images/fencing/fencing-08.jpg",
+      "hasOwnImage": false,
+      "attachments": [],
+      "sourceUrl": "https://www.knas.nl/node/4037"
+    },
     {
       "id": "news-4036",
       "nodeId": 4036,
@@ -891,21 +906,6 @@
       "hasOwnImage": true,
       "attachments": [],
       "sourceUrl": "https://www.knas.nl/node/3976"
-    },
-    {
-      "id": "news-3975",
-      "nodeId": 3975,
-      "title": "EK U23 Cagliari, Italy - 25-28 april 2026",
-      "dateISO": "2026-04-25T12:00:00.000Z",
-      "category": "Nieuws",
-      "tags": [],
-      "author": "Anton Oskamp",
-      "summary": "Resultaten van Nederlandse schermers op 6 wedstrijden.",
-      "contentHtml": "<h4>EK U23 - Dames Degen - Cagliari Italy - 25/4/2026 (77 deelnemers)</h4><ul><li>57 - Ramina Mansurova - ASV Scaramouche - Arnhem</li><li>62 - Ona Koning - Schermclub Den Bosch</li><li>76 - Sophie Reesinck - Schermclub Den Bosch</li></ul><h4>EK U23 - Heren Floret - Cagliari Italy - 25/4/2026 (66 deelnemers)</h4><ul><li>39 - Koen Walet - Treville - Amstelveen</li><li>45 - Julian Haasbeek - Treville - Amstelveen</li><li>55 - Sam van den Berg - Treville - Amstelveen</li><li>57 - Thomas Dijkstra - Treville - Amstelveen</li></ul><h4>EK U23 - Heren Degen - Cagliari Italy - 26/4/2026 (98 deelnemers)</h4><ul><li>23 - Jesse Pieper - Schermclub Den Bosch</li><li>44 - Preston Ridley Stroop - Schermclub Den Bosch</li><li>53 - Kyano Pieters - Schermclub Den Bosch</li><li>79 - Konrad Veenenbos - Schermclub Den Bosch</li></ul><h4>EK U23 Eq - Dames Degen - Cagliari Italy - 27/4/2026 (16 deelnemers)</h4><ul><li>13 - Sophie Reesinck - Schermclub Den Bosch</li><li>13 - Ramina Mansurova - ASV Scaramouche - Arnhem</li><li>13 - Ona Koning - Schermclub Den Bosch</li></ul><h4>EK U23 Eq - Heren Floret - Cagliari Italy - 27/4/2026 (14 deelnemers)</h4><ul><li>12 - Thomas Dijkstra - Treville - Amstelveen</li><li>12 - Koen Walet - Treville - Amstelveen</li><li>12 - Julian Haasbeek - Treville - Amstelveen</li><li>12 - Sam van den Berg - Treville - Amstelveen</li></ul><h4>EK U23 Eq - Heren Degen - Cagliari Italy - 28/4/2026 (18 deelnemers)</h4><ul><li>13 - Jesse Pieper - Schermclub Den Bosch</li><li>13 - Preston Ridley Stroop - Schermclub Den Bosch</li><li>13 - Konrad Veenenbos - Schermclub Den Bosch</li><li>13 - Kyano Pieters - Schermclub Den Bosch</li></ul>",
-      "image": "images/fencing/fencing-06.jpg",
-      "hasOwnImage": false,
-      "attachments": [],
-      "sourceUrl": "https://www.knas.nl/node/3975"
     }
   ]
 }
